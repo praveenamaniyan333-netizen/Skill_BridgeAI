@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #040914;
+    color: #e6eef8;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #040914;
+  }
+
+  /* Refined enterprise scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #071021;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1a335c;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #274a82;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: #e6eef8;
+    -webkit-box-shadow: 0 0 0px 1000px #0a162d inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+@layer components {
+  .panel-surface {
+    @apply bg-navy-850/90 border border-slate-200/[0.08] rounded-xl shadow-sm;
+  }
+
+  .panel-subtle {
+    @apply bg-navy-900/75 border border-slate-200/[0.07] rounded-lg;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-navy-950 transition-all duration-150 hover:bg-sky-400 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200/15 bg-navy-800/75 px-4 py-2 text-sm font-medium text-slate-100 transition-all duration-150 hover:border-sky-400/35 hover:bg-navy-750 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-steel-200 transition-colors hover:bg-navy-800/60 hover:text-white;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-slate-200/15 bg-navy-900/90 px-3.5 py-2.5 text-sm text-slate-100 placeholder-steel-400/65 outline-none transition-all duration-150 focus:border-sky-400/65 focus:ring-2 focus:ring-sky-400/15;
+  }
+
+  .label-text {
+    @apply mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-steel-300;
+  }
+
+  .badge-neutral {
+    @apply inline-flex items-center gap-1 rounded-md border border-slate-200/10 bg-navy-800/65 px-2 py-0.5 text-[11px] font-medium text-steel-200;
+  }
+
+  .badge-matched {
+    @apply inline-flex items-center gap-1 rounded-md border border-emerald-400/20 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-300;
+  }
+
+  .badge-partial {
+    @apply inline-flex items-center gap-1 rounded-md border border-amber-400/20 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-300;
+  }
+
+  .badge-gap {
+    @apply inline-flex items-center gap-1 rounded-md border border-rose-400/20 bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-300;
+  }
+
+  .badge-info {
+    @apply inline-flex items-center gap-1 rounded-md border border-sky-400/20 bg-sky-500/10 px-2 py-0.5 text-[11px] font-medium text-sky-300;
+  }
+}
+
+/* Subtle architectural grid background (used sparingly on auth view) */
+.bg-enterprise-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 179, 214, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 179, 214, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle Ken Burns animation for the hero photograph */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+}
+
+.animate-hero-bg {
+  animation: heroKenBurns 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle horizontal scanline for the hero & AI analyzer */
+@keyframes scanBeam {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+.animate-scan-beam {
+  animation: scanBeam 2.4s ease-in-out infinite;
+}
+
+@keyframes radarSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-spin {
+  animation: radarSpin 2.8s linear infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.2s ease-out infinite;
+}
+
+/* Passport subtle diagonal security foil pattern */
+.passport-surface {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.14), transparent 44%),
+    radial-gradient(circle at 12% 88%, rgba(37, 99, 235, 0.16), transparent 46%),
+    linear-gradient(135deg, #071329 0%, #0b1c3a 48%, #071124 100%);
+  position: relative;
+}
+
+.passport-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: repeating-linear-gradient(
+    -35deg,
+    rgba(125, 211, 252, 0.025) 0px,
+    rgba(125, 211, 252, 0.025) 1px,
+    transparent 1px,
+    transparent 16px
+  );
+  pointer-events: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
