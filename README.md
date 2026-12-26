@@ -1,4 +1,4 @@
-# SkillBridge-AI
+# Skill_BridgeAI
 ### AI-Powered Skill Gap Analysis and Industry-Academia Collaboration Platform
 
 ## About the Project
